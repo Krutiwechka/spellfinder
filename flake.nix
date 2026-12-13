@@ -30,6 +30,7 @@
             pkgs.pkg-config
             pkgs.openssl
             pkgs.just
+            pkgs.tailwindcss_4
           ];
         };
       });
