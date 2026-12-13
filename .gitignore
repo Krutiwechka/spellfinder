@@ -2,6 +2,8 @@
 
 # Rust
 target/
+.DS_Store
+**/*.rs.bk
 
 # Nix
 .direnv/
