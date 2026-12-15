@@ -4,7 +4,10 @@
 target/
 .DS_Store
 **/*.rs.bk
-assets/tailwind.css
+
+#Generated CSS
+**/assets/tailwind.css
+
 # Nix
 .direnv/
 result

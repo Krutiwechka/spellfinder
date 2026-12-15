@@ -1,16 +1,11 @@
-use dioxus::prelude::*;
-
 use crate::routes::Route;
+use dioxus::prelude::*;
 #[component]
 pub fn Layout() -> Element {
     rsx! {
         div{
             class: "flex flex-col min-h-dvh",
-            header {
-                Link {to: Route::Home {}, "PF2e Spells"}
-                Link {to: Route::About {}, "About project"}
-                hr { class: "bg--stone--100" }
-            }
+            crate::components::Header {  }
             main {
                 class: "flex-1",
                 Outlet::<Route> {}
