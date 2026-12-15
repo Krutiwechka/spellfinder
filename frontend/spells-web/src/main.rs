@@ -1,5 +1,6 @@
 use dioxus::prelude::*;
 
+mod components;
 mod layout;
 mod pages;
 mod routes;
