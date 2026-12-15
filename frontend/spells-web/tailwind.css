@@ -1,7 +1,10 @@
 @import "tailwindcss";
 @layer base {
     body {
-        @apply bg-neutral-950 text-stone-100; 
+        @apply bg-neutral-900 text-stone-100; 
+
     }
-    
+}
+@theme {
+    --font-sans: "Iosevka Charon", ui-monospace, monospace;
 }
