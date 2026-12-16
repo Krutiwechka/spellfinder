@@ -2,4 +2,4 @@ default:
     @just --list
 
 dev: 
-    cd spells-web && dx serve
+    cd frontend/spells-web && dx serve
