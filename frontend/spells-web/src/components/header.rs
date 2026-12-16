@@ -10,7 +10,7 @@ pub fn Header() -> Element {
             div {
                 class: "flex flex-col gap-3 lg:flex-row lg:items-center lg:gap-6 px-3 py-2",
                 div {
-                    class: "flex gap-1 overflow-x-auto lg:flex-1",
+                    class: "mx-auto flex w-fit max-w-full gap-1 overflow-x-auto lg:mx-0 lg:w-auto lg:flex-1",
                     role: "group", "aria-label": "Tradition",
                     button {class: "cursor-pointer font-bold whitespace-nowrap px-2 py-1 text-base uppercase hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-white", "All"}
                     button {class: "cursor-pointer font-bold whitespace-nowrap px-2 py-1 text-base uppercase hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-white", "Arcane"}
