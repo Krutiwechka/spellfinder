@@ -1,0 +1,46 @@
+openapi: 3.1.0
+info:
+  title: PF2e spells API 
+  version: 0.1.0 
+paths:
+  /api/v1/health:
+    get:
+      operationId: getHealth
+      summary: Check that the server is running
+      tags: ["system"]
+      responses:
+        "200":
+          description: "Server is working"
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status:
+                    type: string
+                    enum: [ok]
+              example: 
+                status: ok
+  /api/v1/traits:
+    get:
+      operationId: getTraits
+      summary: Get list of all traits
+      description: Returns all trait names in alphabetical order
+      tags: ["traits"]
+      responses:
+        "200":
+          description: "List of all traits"
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: string
+                      minLength: 1
+              example:
+                items: ["concentrate", "fire", "manipulate"]
