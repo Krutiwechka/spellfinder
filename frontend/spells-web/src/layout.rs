@@ -7,7 +7,7 @@ pub fn Layout() -> Element {
             class: "flex flex-col min-h-dvh",
             crate::components::Header {  }
             main {
-                class: "flex-1",
+                class: "flex-1 px-3 py-4",
                 Outlet::<Route> {}
             }
             footer {
