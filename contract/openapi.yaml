@@ -7,10 +7,10 @@ paths:
     get:
       operationId: getHealth
       summary: Check that the server is running
-      tags: ["system"]
+      tags: [system]
       responses:
         "200":
-          description: "Server is working"
+          description: Server is working
           content:
             application/json:
               schema:
@@ -24,13 +24,13 @@ paths:
                 status: ok
   /api/v1/traits:
     get:
-      operationId: getTraits
+      operationId: listTraits
       summary: Get list of all traits
       description: Returns all trait names in alphabetical order
-      tags: ["traits"]
+      tags: [traits]
       responses:
         "200":
-          description: "List of all traits"
+          description: List of all traits
           content:
             application/json:
               schema:
@@ -39,8 +39,125 @@ paths:
                 properties:
                   items:
                     type: array
+                    uniqueItems: true
                     items:
                       type: string
                       minLength: 1
               example:
-                items: ["concentrate", "fire", "manipulate"]
+                items: [concentrate, fire, manipulate]
+  /api/v1/spells:
+    get:
+      operationId: listSpells
+      summary: Get list of all spells 
+      description: Returns all spells with short info in alphabetical order 
+      tags: [spells]
+      responses:
+        "200":
+          description: List of all spells
+          content: 
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items: 
+                    type: array
+                    items: 
+                      $ref: "#/components/schemas/SpellSummary"
+              example:
+                items:
+                  - id: dream-message
+                    name: Dream Message
+                    level: 3
+                    actions: { kind: long, minutes: 10 }
+                    range: { kind: other }
+                    traits: [concentrate, manipulate, mental]
+                    traditions: [arcane, divine, occult]
+                  - id: fireball
+                    name: Fireball
+                    level: 3
+                    actions: { kind: two }
+                    range: { kind: feet, feet: 500 }
+                    traits: [concentrate, fire, manipulate]
+                    traditions: [arcane, primal]
+                  - id: heal
+                    name: Heal
+                    level: 1
+                    actions: { kind: variable }
+                    range: { kind: other }
+                    traits: [healing, manipulate, vitality]
+                    traditions: [divine, primal]
+                  - id: heal-companion
+                    name: Heal Companion
+                    level: 1
+                    actions: { kind: variable }
+                    range: { kind: other }
+                    traits: [focus, healing, ranger, uncommon, vitality]
+                    traditions: []
+                  - id: telekinetic-projectile
+                    name: Telekinetic Projectile
+                    level: 0
+                    actions: { kind: two }
+                    range: { kind: feet, feet: 30 }
+                    traits: [attack, cantrip, concentrate, manipulate]
+                    traditions: [arcane, occult]
+components: 
+  schemas:
+    SpellSummary:
+      type: object
+      required: [id, name, level, actions, traits, traditions, range]
+      properties:
+        id: 
+          type: string
+          minLength: 1
+        name: 
+          type: string
+          minLength: 1
+        level: 
+          type: integer
+          minimum: 0
+          maximum: 10
+          description: Spell rank, 0 - cantrip
+        range:
+          $ref: "#/components/schemas/Range"
+        actions: 
+          $ref: "#/components/schemas/Action"
+        traditions:
+          type: array
+          uniqueItems: true
+          items:
+            $ref: "#/components/schemas/Tradition"
+        traits:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            minLength: 1
+    Action: 
+      type: object
+      required: [kind]
+      properties:
+        kind:
+          type: string
+          enum: [free, reaction, one, two, three, variable, long]
+        minutes:
+          type: integer
+          minimum: 0
+          description: Casting time in minutes, only for kind "long"
+    Range:
+      type: object
+      required: [kind]
+      properties: 
+        kind: 
+          type: string
+          enum: [self, touch, feet, other]
+        feet:
+          type: integer
+          minimum: 0
+          description: Range in feet, only for kind "feet"
+    Tradition:
+      type: string
+      enum: [arcane, divine, occult, primal]
+
+
+
