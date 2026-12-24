@@ -14,3 +14,5 @@ publish = false
 dioxus = { version = "0.7.1"}
 spells-core = {path = "spells-core"}
 wasm-bindgen = "=0.2.127"
+serde = "1.0.230"
+reqwest = "0.13.5"
