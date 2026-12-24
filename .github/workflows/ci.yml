@@ -55,5 +55,5 @@ jobs:
           workspaces: frontend/spells-web
       
       - name: check wasm
-          run: cargo check --target wasm32-unknown-unknown
+        run: cargo check --target wasm32-unknown-unknown
           working-directory: frontend/spells-web
