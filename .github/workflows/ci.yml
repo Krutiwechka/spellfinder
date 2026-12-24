@@ -17,12 +17,13 @@ jobs:
   test:
     runs-on: ubuntu-latest
 
-    steps: 
+    steps:
       - uses: actions/checkout@v4
 
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy, rustfmt
+          targets: wasm32-unknown-unknown
 
       - uses: Swatinem/rust-cache@v2
         with:
@@ -30,10 +31,19 @@ jobs:
           workspaces: |
             frontend/spells-web
             frontend/spells-core
-      
+
+      - name: Install Dioxus CLI
+        uses: taiki-e/install-action@v2
+        with:
+          tool: dioxus-cli
+
+      - name: Generate Tailwind CSS via dx
+        run: dx build --platform web
+        working-directory: frontend/spells-web
+
       - name: Format
         run: cargo fmt --check
-      
+
       - name: Clippy
         run: cargo clippy --all-targets
 
@@ -42,18 +52,24 @@ jobs:
 
   wasm-check:
     runs-on: ubuntu-latest
-    steps:   
+
+    steps:
       - uses: actions/checkout@v4
 
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32-unknown-unknown
-    
+
       - uses: Swatinem/rust-cache@v2
         with:
           prefix-key: "v0-rust-wasm"
           workspaces: frontend/spells-web
-      
-      - name: check wasm
-          run: cargo check --target wasm32-unknown-unknown
-          working-directory: frontend/spells-web
+
+      - name: Install Dioxus CLI
+        uses: taiki-e/install-action@v2
+        with:
+          tool: dioxus-cli
+
+      - name: Check WASM and generate assets
+        run: dx build --platform web
+        working-directory: frontend/spells-web
