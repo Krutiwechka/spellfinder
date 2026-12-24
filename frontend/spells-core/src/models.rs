@@ -55,3 +55,17 @@ pub struct SpellSummary {
     pub traditions: Vec<Tradition>,
     pub traits: Vec<String>,
 }
+
+#[derive(PartialEq, Eq, Debug, Clone, Serialize, Deserialize)]
+pub struct Health {
+    pub status: String,
+}
+
+#[derive(PartialEq, Eq, Debug, Clone, Serialize, Deserialize)]
+pub struct Traits {
+    pub items: Vec<String>,
+}
+#[derive(serde::Deserialize)]
+pub struct Spells {
+    pub items: Vec<SpellSummary>,
+}

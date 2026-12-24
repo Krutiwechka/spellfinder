@@ -31,35 +31,18 @@ impl ApiClient {
     pub async fn health(&self) -> Result<(), Error> {
         let resp = Self::check(self.http.get("api/v1/health").send().await?).await?;
 
-        #[derive(serde::Deserialize)]
-        struct Health {
-            status: String,
-        }
-
-        let body: Health = resp.json().await?;
+        let body: models::Health = resp.json().await?;
         assert_eq!(body.status, "ok");
         Ok(())
     }
     pub async fn list_traits(&self) -> Result<Vec<String>, Error> {
         let resp = Self::check(self.http.get("api/v1/traits").send().await?).await?;
-
-        #[derive(serde::Deserialize)]
-        struct Traits {
-            items: Vec<String>,
-        }
-
-        let traits: Traits = resp.json().await?;
+        let traits: models::Traits = resp.json().await?;
         Ok(traits.items)
     }
     pub async fn list_spells(&self) -> Result<Vec<SpellSummary>, Error> {
         let resp = Self::check(self.http.get("api/v1/spells").send().await?).await?;
-
-        #[derive(serde::Deserialize)]
-        struct Spells {
-            items: Vec<SpellSummary>,
-        }
-
-        let spells: Spells = resp.json().await?;
+        let spells: models::Spells = resp.json().await?;
         Ok(spells.items)
     }
 }
