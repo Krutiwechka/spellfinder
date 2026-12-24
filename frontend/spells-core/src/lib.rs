@@ -46,3 +46,6 @@ impl ApiClient {
         Ok(spells.items)
     }
 }
+
+#[cfg(test)]
+mod tests;

@@ -65,7 +65,8 @@ pub struct Health {
 pub struct Traits {
     pub items: Vec<String>,
 }
-#[derive(serde::Deserialize)]
+
+#[derive(PartialEq, Eq, Debug, Clone, Serialize, Deserialize)]
 pub struct Spells {
     pub items: Vec<SpellSummary>,
 }
