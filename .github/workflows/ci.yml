@@ -56,4 +56,4 @@ jobs:
       
       - name: check wasm
         run: cargo check --target wasm32-unknown-unknown
-          working-directory: frontend/spells-web
+        working-directory: frontend/spells-web
