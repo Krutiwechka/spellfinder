@@ -1,0 +1,49 @@
+{
+  "items": [
+    {
+      "id": "dream-message",
+      "name": "Dream Message",
+      "level": 3,
+      "actions": { "kind": "long", "minutes": 10 },
+      "range": { "kind": "other" },
+      "traits": ["concentrate", "manipulate", "mental"],
+      "traditions": ["arcane", "divine", "occult"]
+    },
+    {
+      "id": "fireball",
+      "name": "Fireball",
+      "level": 3,
+      "actions": { "kind": "two" },
+      "range": { "kind": "feet", "feet": 500 },
+      "traits": ["concentrate", "fire", "manipulate"],
+      "traditions": ["arcane", "primal"]
+    },
+    {
+      "id": "heal",
+      "name": "Heal",
+      "level": 1,
+      "actions": { "kind": "variable" },
+      "range": { "kind": "other" },
+      "traits": ["healing", "manipulate", "vitality"],
+      "traditions": ["divine", "primal"]
+    },
+    {
+      "id": "heal-companion",
+      "name": "Heal Companion",
+      "level": 1,
+      "actions": { "kind": "variable" },
+      "range": { "kind": "other" },
+      "traits": ["focus", "healing", "ranger", "uncommon", "vitality"],
+      "traditions": []
+    },
+    {
+      "id": "telekinetic-projectile",
+      "name": "Telekinetic Projectile",
+      "level": 0,
+      "actions": { "kind": "two" },
+      "range": { "kind": "feet", "feet": 30 },
+      "traits": ["attack", "cantrip", "concentrate", "manipulate"],
+      "traditions": ["arcane", "occult"]
+    }
+  ]
+}

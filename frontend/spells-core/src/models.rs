@@ -47,11 +47,26 @@ pub enum Tradition {
 
 #[derive(PartialEq, Eq, Debug, Clone, Serialize, Deserialize)]
 pub struct SpellSummary {
-    id: String,
-    name: String,
-    level: u8,
-    actions: Action,
-    renge: Range,
-    traditions: Vec<Tradition>,
-    traits: Vec<String>,
+    pub id: String,
+    pub name: String,
+    pub level: u8,
+    pub actions: Action,
+    pub range: Range,
+    pub traditions: Vec<Tradition>,
+    pub traits: Vec<String>,
+}
+
+#[derive(PartialEq, Eq, Debug, Clone, Serialize, Deserialize)]
+pub struct Health {
+    pub status: String,
+}
+
+#[derive(PartialEq, Eq, Debug, Clone, Serialize, Deserialize)]
+pub struct Traits {
+    pub items: Vec<String>,
+}
+
+#[derive(PartialEq, Eq, Debug, Clone, Serialize, Deserialize)]
+pub struct Spells {
+    pub items: Vec<SpellSummary>,
 }
