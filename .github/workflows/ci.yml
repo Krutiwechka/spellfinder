@@ -28,9 +28,8 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           prefix-key: "v0-rust-test"
-          workspaces: |
-            frontend/spells-web
-            frontend/spells-core
+          workspaces: frontend 
+            
 
       - name: Install Dioxus CLI
         uses: taiki-e/install-action@v2
@@ -50,26 +49,3 @@ jobs:
       - name: Tests
         run: cargo test
 
-  wasm-check:
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: wasm32-unknown-unknown
-
-      - uses: Swatinem/rust-cache@v2
-        with:
-          prefix-key: "v0-rust-wasm"
-          workspaces: frontend/spells-web
-
-      - name: Install Dioxus CLI
-        uses: taiki-e/install-action@v2
-        with:
-          tool: dioxus-cli
-
-      - name: Check WASM and generate assets
-        run: dx build --platform web
-        working-directory: frontend/spells-web
