@@ -1,26 +1,20 @@
-use super::models::{Health, Spells, Traits};
-use serde_json::{json, Value};
+use serde::{de::DeserializeOwned, Serialize};
+use spells_core::models::{Health, Spells, Traits};
+fn assert_goldenfile<T: DeserializeOwned + Serialize>(raw: &str) {
+    let original: serde_json::Value = serde_json::from_str(raw).unwrap();
+    let parsed: T = serde_json::from_str(raw).unwrap();
+    assert_eq!(serde_json::to_value(&parsed).unwrap(), original);
+}
+
 #[test]
 fn spell_list_example_matches_model() {
-    let raw = include_str!("../../../contract/examples/spells.json");
-    let original: serde_json::Value = serde_json::from_str(raw).unwrap();
-    let parsed: Spells = serde_json::from_str(raw).unwrap();
-    let value = serde_json::to_value(&parsed).unwrap();
-    assert_eq!(value, original);
+    assert_goldenfile::<Spells>(include_str!("../../../contract/examples/spells.json"));
 }
 #[test]
 fn trait_list_example_matches_model() {
-    let raw = include_str!("../../../contract/examples/traits.json");
-    let original: serde_json::Value = serde_json::from_str(raw).unwrap();
-    let parsed: Traits = serde_json::from_str(raw).unwrap();
-    let value = serde_json::to_value(&parsed).unwrap();
-    assert_eq!(value, original);
+    assert_goldenfile::<Traits>(include_str!("../../../contract/examples/traits.json"));
 }
 #[test]
 fn health_example_matches_model() {
-    let raw = include_str!("../../../contract/examples/health.json");
-    let original: serde_json::Value = serde_json::from_str(raw).unwrap();
-    let parsed: Health = serde_json::from_str(raw).unwrap();
-    let value = serde_json::to_value(&parsed).unwrap();
-    assert_eq!(value, original);
+    assert_goldenfile::<Health>(include_str!("../../../contract/examples/health.json"));
 }
