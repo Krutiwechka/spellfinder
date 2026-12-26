@@ -1,4 +1,7 @@
-use spells_core::{models::Tradition, SpellFilter, SpellSummary, Spells};
+use spells_core::{
+    models::{Action, ActionKind, Tradition},
+    SpellFilter, SpellSummary, Spells,
+};
 fn spells() -> Vec<SpellSummary> {
     serde_json::from_str::<Spells>(include_str!("../../../contract/examples/spells.json"))
         .unwrap()
@@ -35,5 +38,27 @@ fn traditions_test() {
     assert_eq!(
         ids(&filter.apply(&all)),
         ["dream-message", "fireball", "heal"]
+    )
+}
+
+#[test]
+fn actions_test() {
+    let all = spells();
+    let mut filter = SpellFilter::default();
+    filter.toogle_actions(Action {
+        kind: ActionKind::Two,
+        minutes: None,
+    });
+    filter.toogle_actions(Action {
+        kind: ActionKind::Variable,
+        minutes: None,
+    });
+    filter.toogle_actions(Action {
+        kind: ActionKind::Variable,
+        minutes: None,
+    });
+    assert_eq!(
+        ids(&filter.apply(&all)),
+        ["fireball", "telekinetic-projectile"]
     )
 }
