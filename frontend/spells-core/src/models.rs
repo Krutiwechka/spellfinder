@@ -1,4 +1,8 @@
+use std::fmt;
+
 use serde::{Deserialize, Serialize};
+
+use crate::models::ActionKind::Reaction;
 
 #[derive(PartialEq, Eq, Debug, Clone, Copy, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -17,6 +21,19 @@ pub struct Action {
     pub kind: ActionKind,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub minutes: Option<u32>,
+}
+impl fmt::Display for Action {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        match self.kind {
+            ActionKind::Free => write!(f, " "),
+            ActionKind::Reaction => write!(f, "↩"),
+            ActionKind::One => write!(f, "◆"),
+            ActionKind::Two => write!(f, "◆◆"),
+            ActionKind::Three => write!(f, "◆◆◆"),
+            ActionKind::Variable => write!(f, "Variable"),
+            ActionKind::Long => write!(f, "{} mins", self.minutes.expect("Feet option")),
+        }
+    }
 }
 
 #[derive(PartialEq, Eq, Debug, Clone, Copy, Serialize, Deserialize)]

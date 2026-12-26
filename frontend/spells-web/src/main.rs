@@ -18,6 +18,7 @@ fn main() {
 fn App() -> Element {
     let regular = format!("@font-face {{ font-family: 'Iosevka Charon'; font-weight: 400; font-display: swap; src: url('{FONT_REGULAR}') format('woff2'); }}");
     let bold = format!("@font-face {{ font-family: 'Iosevka Charon'; font-weight: 700; font-display: swap; src: url('{FONT_BOLD}') format('woff2'); }}");
+
     rsx! {
 
         document::Link { rel: "stylesheet", href: CSS }
