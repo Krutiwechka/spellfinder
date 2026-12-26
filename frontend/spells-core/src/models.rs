@@ -31,7 +31,7 @@ impl fmt::Display for Action {
             ActionKind::Two => write!(f, "◆◆"),
             ActionKind::Three => write!(f, "◆◆◆"),
             ActionKind::Variable => write!(f, "Variable"),
-            ActionKind::Long => write!(f, "{} mins", self.minutes.expect("Feet option")),
+            ActionKind::Long => write!(f, "{} mins", self.minutes.expect("Mins option")),
         }
     }
 }
@@ -52,7 +52,16 @@ pub struct Range {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub feet: Option<u32>,
 }
-
+impl fmt::Display for Range {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        match self.kind {
+            RangeKind::Self_ => write!(f, "Self"),
+            RangeKind::Touch => write!(f, "Touch"),
+            RangeKind::Other => write!(f, "Other"),
+            RangeKind::Feet => write!(f, "{} feet", self.feet.expect("Feet option")),
+        }
+    }
+}
 #[derive(PartialEq, Eq, Debug, Clone, Copy, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Tradition {
