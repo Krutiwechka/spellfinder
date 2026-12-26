@@ -30,4 +30,11 @@ impl SpellFilter {
         }
         spell.name.to_lowercase().contains(&q.to_lowercase())
     }
+    pub fn toggle_tradition(&mut self, trad: Tradition) {
+        if let Some(pos) = self.traditions.iter().position(|&t| t == trad) {
+            self.traditions.remove(pos);
+        } else {
+            self.traditions.push(trad);
+        }
+    }
 }
