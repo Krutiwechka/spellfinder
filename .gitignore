@@ -12,3 +12,8 @@ target/
 .direnv/
 result
 result-*
+
+# env
+.env
+.env.*
+!.env.web.example

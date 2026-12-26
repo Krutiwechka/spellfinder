@@ -1,7 +1,10 @@
 use crate::routes::Route;
 use dioxus::prelude::*;
+use spells_core::ApiClient;
 #[component]
 pub fn Layout() -> Element {
+    let base_url = option_env!("API_BASE_URL").unwrap_or("http://localhost:4010");
+    use_context_provider(|| ApiClient::build(base_url));
     rsx! {
         div{
             class: "flex flex-col min-h-dvh",
