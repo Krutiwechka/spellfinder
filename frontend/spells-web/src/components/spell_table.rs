@@ -1,6 +1,6 @@
 use crate::routes::Route;
 use dioxus::{prelude::*, CapturedError};
-use spells_core::SpellSummary;
+use spells_core::{SpellFilter, SpellSummary};
 
 #[component]
 pub fn SpellTable() -> Element {
@@ -24,6 +24,7 @@ pub fn SpellTable() -> Element {
 
 #[component]
 fn Body(spells: Resource<Result<Vec<SpellSummary>, CapturedError>>) -> Element {
+    let filter = use_context::<Signal<SpellFilter>>();
     rsx! {
         tbody {
             match &*spells.read() {
@@ -38,7 +39,7 @@ fn Body(spells: Resource<Result<Vec<SpellSummary>, CapturedError>>) -> Element {
                     }
                 },
                 Some(Ok(items)) => rsx! {
-                    for spell in items.iter() {
+                    for spell in filter.read().apply(items) {
                         tr { class: "border-b border-white/10 hover:bg-white/5",
                             td { class: "p-0",
                                 Link {
