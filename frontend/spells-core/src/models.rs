@@ -61,7 +61,21 @@ pub enum Tradition {
     Occult,
     Primal,
 }
-
+impl Tradition {
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            Self::Arcane => "Arcane",
+            Self::Divine => "Divine",
+            Self::Occult => "Occult",
+            Self::Primal => "Primal",
+        }
+    }
+}
+impl fmt::Display for Tradition {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        write!(f, "{}", self.as_str())
+    }
+}
 #[derive(PartialEq, Eq, Debug, Clone, Serialize, Deserialize)]
 pub struct SpellSummary {
     pub id: String,

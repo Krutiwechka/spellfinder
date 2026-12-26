@@ -1,6 +1,6 @@
 use crate::routes::Route;
 use dioxus::prelude::*;
-use spells_core::ApiClient;
+use spells_core::{ApiClient, SpellFilter};
 #[component]
 pub fn Layout() -> Element {
     let base_url = option_env!("API_BASE_URL").unwrap_or("http://localhost:4010");
@@ -14,6 +14,8 @@ pub fn Layout() -> Element {
         }
     });
     use_context_provider(|| spells);
+    use_context_provider(|| Signal::new(SpellFilter::default()));
+
     rsx! {
         div{
             class: "flex flex-col min-h-dvh",
