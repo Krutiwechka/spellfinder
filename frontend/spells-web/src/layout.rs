@@ -5,6 +5,15 @@ use spells_core::ApiClient;
 pub fn Layout() -> Element {
     let base_url = option_env!("API_BASE_URL").unwrap_or("http://localhost:4010");
     use_context_provider(|| ApiClient::build(base_url));
+    let api = use_context::<ApiClient>();
+    let spells = use_resource(move || {
+        let api = api.clone();
+        async move {
+            let items = api.list_spells().await.context("Failed to load spells")?;
+            dioxus::Ok(items)
+        }
+    });
+    use_context_provider(|| spells);
     rsx! {
         div{
             class: "flex flex-col min-h-dvh",

@@ -1,18 +1,10 @@
 use crate::routes::Route;
 use dioxus::{prelude::*, CapturedError};
-use spells_core::{ApiClient, SpellSummary};
+use spells_core::SpellSummary;
 
 #[component]
 pub fn SpellTable() -> Element {
-    let api = use_context::<ApiClient>();
-    let spells = use_resource(move || {
-        let api = api.clone();
-        async move {
-            let items = api.list_spells().await.context("Failed to load spells")?;
-            dioxus::Ok(items)
-        }
-    });
-
+    let spells = use_context::<Resource<Result<Vec<SpellSummary>, CapturedError>>>();
     rsx! {
         table { class: "w-full table-fixed",
             caption { class: "sr-only", "Spell list" }
