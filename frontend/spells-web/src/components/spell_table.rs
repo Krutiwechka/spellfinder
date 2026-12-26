@@ -13,6 +13,7 @@ pub fn SpellTable() -> Element {
                     th { scope: "col", class: "md:w-96 px-2 py-2 text-left text-lg font-normal md:text-2xl", "Name" }
                     th { scope: "col", class: "w-16 px-2 py-2 text-left text-lg font-normal md:w-24 md:text-2xl", "Level" }
                     th { scope: "col", class: "w-32 px-2 py-2 text-left text-lg font-normal md:w-32 md:text-2xl", "Actions" }
+                    th { scope: "col", class: "w-32 px-2 py-2 text-left text-lg font-normal md:w-32 md:text-2xl", "Range" }
                     th { scope: "col", class: "px-2 py-2 text-left text-lg font-normal md:text-2xl", "Traits" }
                 }
             }
@@ -50,6 +51,7 @@ fn Body(spells: Resource<Result<Vec<SpellSummary>, CapturedError>>) -> Element {
                             }
                             td { class: "px-2 py-2 text-lg md:text-2xl", "{spell.level}" }
                             td { class: "px-2 py-2 text-lg md:text-2xl", "{spell.actions}" }
+                            td { class: "px-2 py-2 text-lg md:text-2xl", "{spell.range}" }
                             td { class: "truncate px-2 py-2 text-base text-neutral-400 md:text-lg", "{spell.traits.join(\", \")}" }
                         }
                     }
