@@ -10,7 +10,7 @@ impl ApiClient {
     pub fn build(base_url: impl Into<String>) -> Self {
         Self {
             http: Client::new(),
-            base_url: base_url.into().trim_matches('/').to_string(),
+            base_url: base_url.into().trim_end_matches('/').to_string(),
         }
     }
     fn url(&self, path: &str) -> String {
