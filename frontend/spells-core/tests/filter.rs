@@ -45,18 +45,9 @@ fn traditions_test() {
 fn actions_test() {
     let all = spells();
     let mut filter = SpellFilter::default();
-    filter.toogle_actions(Action {
-        kind: ActionKind::Two,
-        minutes: None,
-    });
-    filter.toogle_actions(Action {
-        kind: ActionKind::Variable,
-        minutes: None,
-    });
-    filter.toogle_actions(Action {
-        kind: ActionKind::Variable,
-        minutes: None,
-    });
+    filter.toggle_actions(ActionKind::Two);
+    filter.toggle_actions(ActionKind::Variable);
+    filter.toggle_actions(ActionKind::Variable);
     assert_eq!(
         ids(&filter.apply(&all)),
         ["fireball", "telekinetic-projectile"]

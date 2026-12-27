@@ -15,7 +15,30 @@ pub enum ActionKind {
     Variable,
     Long,
 }
-
+impl ActionKind {
+    pub const ALL: [ActionKind; 7] = [
+        ActionKind::One,
+        ActionKind::Two,
+        ActionKind::Three,
+        ActionKind::Variable,
+        ActionKind::Reaction,
+        ActionKind::Free,
+        ActionKind::Long,
+    ];
+}
+impl fmt::Display for ActionKind {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        match self {
+            ActionKind::Free => write!(f, "Free"),
+            ActionKind::Reaction => write!(f, "Reaction"),
+            ActionKind::One => write!(f, "1"),
+            ActionKind::Two => write!(f, "2"),
+            ActionKind::Three => write!(f, "3"),
+            ActionKind::Variable => write!(f, "Variable"),
+            ActionKind::Long => write!(f, "Long"),
+        }
+    }
+}
 #[derive(PartialEq, Eq, Debug, Clone, Copy, Serialize, Deserialize)]
 pub struct Action {
     pub kind: ActionKind,
