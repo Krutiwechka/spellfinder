@@ -46,7 +46,7 @@ pub struct Action {
 impl fmt::Display for Action {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         match self.kind {
-            ActionKind::Free => write!(f, " "),
+            ActionKind::Free => write!(f, "◇"),
             ActionKind::Reaction => write!(f, "↩"),
             ActionKind::One => write!(f, "◆"),
             ActionKind::Two => write!(f, "◆◆"),
