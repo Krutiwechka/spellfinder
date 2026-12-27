@@ -1,6 +1,6 @@
-use crate::components::filter_buttons::{FilterButton, OptionButton};
+use crate::components::filter_buttons::FilterButton;
+use crate::components::filter_panels::*;
 use dioxus::prelude::*;
-use spells_core::models::ActionKind;
 use spells_core::SpellFilter;
 #[derive(Clone, Copy, PartialEq)]
 enum FilterKind {
@@ -14,7 +14,7 @@ enum FilterKind {
 #[component]
 pub fn Filters() -> Element {
     let mut open = use_signal(|| None::<FilterKind>);
-    let mut filter = use_context::<Signal<SpellFilter>>();
+    let filter = use_context::<Signal<SpellFilter>>();
     let mut toggle_panel = move |kind: FilterKind| {
         if open() == Some(kind) {
             open.set(None);
@@ -53,42 +53,6 @@ pub fn Filters() -> Element {
                 }
             }
 
-        }
-    }
-}
-
-#[component]
-fn ActionsPanel() -> Element {
-    let mut filter = use_context::<Signal<SpellFilter>>();
-    rsx! {
-        div {
-            role: "group",
-            class: "flex flex-wrap gap-2",
-            for kind in ActionKind::ALL {
-                OptionButton {
-                    label: kind.to_string(),
-                    is_selected: filter.read().actions.contains(&kind),
-                    onclick: move |_| filter.write().toggle_actions(kind),
-                }
-            }
-        }
-    }
-}
-
-#[component]
-fn LevelPanel() -> Element {
-    let mut filter = use_context::<Signal<SpellFilter>>();
-    rsx! {
-        div {
-            role: "group",
-            class: "flex flex-wrap gap-2",
-            for level in 0..=9 {
-                OptionButton {
-                    label: level,
-                    is_selected: filter.read().level.contains(&level),
-                    onclick: move |_| filter.write().toggle_level(level),
-                }
-            }
         }
     }
 }
