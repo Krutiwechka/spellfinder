@@ -67,14 +67,19 @@ impl SpellFilter {
         if self
             .traits
             .iter()
-            .filter(|t| t.excluded)
+            .filter(|t| t.state == OptionState::Excluded)
             .any(|t| spells.traits.contains(&t.trait_))
         {
             return false;
         }
-        self.traits
-            .iter()
-            .any(|t| spells.traits.contains(&t.trait_))
+
+        if !self.traits.iter().any(|t| t.state == OptionState::Included) {
+            true
+        } else {
+            self.traits
+                .iter()
+                .any(|t| spells.traits.contains(&t.trait_))
+        }
     }
     pub fn toggle_tradition(&mut self, trad: Tradition) {
         if let Some(pos) = self.traditions.iter().position(|&t| t == trad) {
@@ -106,17 +111,23 @@ impl SpellFilter {
     }
     pub fn toggle_trait(&mut self, trait_: &String) {
         if let Some(pos) = self.traits.iter().position(|t| t.trait_ == *trait_) {
-            if self.traits.get(pos).expect("Valid position").excluded {
+            if self.traits.get(pos).expect("Valid position").state == OptionState::Excluded {
                 self.traits.remove(pos);
             } else {
-                self.traits[pos].excluded = true;
+                self.traits[pos].state = OptionState::Excluded;
             }
         } else {
             self.traits.push(Trait {
                 trait_: trait_.clone(),
-                excluded: false,
+                state: OptionState::Included,
             });
         }
+    }
+    pub fn trait_state(&self, trait_: &String) -> Option<OptionState> {
+        self.traits
+            .iter()
+            .find(|t| t.trait_ == *trait_)
+            .map(|t| t.state)
     }
     pub fn is_traditions_active(&self) -> bool {
         !self.traditions.is_empty()
@@ -130,9 +141,18 @@ impl SpellFilter {
     pub fn is_range_active(&self) -> bool {
         !self.range.is_empty()
     }
+    pub fn is_traits_active(&self) -> bool {
+        !self.traits.is_empty()
+    }
 }
 #[derive(Debug, Eq, PartialEq, Clone)]
 pub struct Trait {
     trait_: String,
-    excluded: bool,
+    state: OptionState,
+}
+
+#[derive(Debug, Eq, PartialEq, Clone, Copy)]
+pub enum OptionState {
+    Included,
+    Excluded,
 }
