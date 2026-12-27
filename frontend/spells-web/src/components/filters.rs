@@ -33,7 +33,7 @@ pub fn Filters() -> Element {
             }
             div {
                 class: "flex flex-wrap items-center gap-x-3 gap-y-2",
-                //FilterButton {label: "Level"}
+                FilterButton {label: "Level", is_active: filter.read().is_level_active(), is_expanded: open() == Some(FilterKind::Level), onclick: move |_| toggle_panel(FilterKind::Level)}
                 FilterButton {label: "Actions", is_active: filter.read().is_actions_active(), is_expanded: open() == Some(FilterKind::Actions), onclick: move |_| toggle_panel(FilterKind::Actions)}
                 //FilterButton {label: "Range"}
                 //FilterButton {label: "Trait"}
@@ -47,6 +47,7 @@ pub fn Filters() -> Element {
                     class: "border-2 border-white p-4",
                     match kind {
                         FilterKind::Actions => rsx! {ActionsPanel{}},
+                        FilterKind::Level => rsx! {LevelPanel{}},
                         _ => rsx! {}
                     }
                 }
@@ -68,6 +69,24 @@ fn ActionsPanel() -> Element {
                     label: kind.to_string(),
                     is_selected: filter.read().actions.contains(&kind),
                     onclick: move |_| filter.write().toggle_actions(kind),
+                }
+            }
+        }
+    }
+}
+
+#[component]
+fn LevelPanel() -> Element {
+    let mut filter = use_context::<Signal<SpellFilter>>();
+    rsx! {
+        div {
+            role: "group",
+            class: "flex flex-wrap gap-2",
+            for level in 0..=9 {
+                OptionButton {
+                    label: level,
+                    is_selected: filter.read().level.contains(&level),
+                    onclick: move |_| filter.write().toggle_level(level),
                 }
             }
         }
