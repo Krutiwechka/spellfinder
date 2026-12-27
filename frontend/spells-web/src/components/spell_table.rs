@@ -11,9 +11,9 @@ pub fn SpellTable() -> Element {
                 tr { class: "border-b-2 border-white",
                     th { scope: "col", class: "md:w-96 px-2 py-2 text-left text-lg font-normal md:text-2xl", "Name" }
                     th { scope: "col", class: "w-16 px-2 py-2 text-left text-lg font-normal md:w-24 md:text-2xl", "Level" }
-                    th { scope: "col", class: "w-32 px-2 py-2 text-left text-lg font-normal md:w-32 md:text-2xl", "Actions" }
-                    th { scope: "col", class: "w-32 px-2 py-2 text-left text-lg font-normal md:w-32 md:text-2xl", "Range" }
-                    th { scope: "col", class: "px-2 py-2 text-left text-lg font-normal md:text-2xl", "Traits" }
+                    th { scope: "col", class: "w-20 md:w-32 px-2 py-2 text-left text-lg font-normal md:w-32 md:text-2xl", "Actions" }
+                    th { scope: "col", class: "hidden md:table-cell w-32 px-2 py-2 text-left text-lg font-normal md:w-32 md:text-2xl", "Range" }
+                    th { scope: "col", class: "hidden md:table-cell px-2 py-2 text-left text-lg font-normal md:text-2xl", "Traits" }
                 }
             }
             Body {}
@@ -51,8 +51,8 @@ fn Body() -> Element {
                             }
                             td { class: "px-2 py-2 text-lg md:text-2xl", "{spell.level}" }
                             td { class: "px-2 py-2 text-lg md:text-2xl", "{spell.actions}" }
-                            td { class: "px-2 py-2 text-lg md:text-2xl", "{spell.range}" }
-                            td { class: "truncate px-2 py-2 text-base text-neutral-400 md:text-lg", "{spell.traits.join(\", \")}" }
+                            td { class: "hidden md:table-cell px-2 py-2 text-lg md:text-2xl", "{spell.range}" }
+                            td { class: "hidden md:table-cell truncate px-2 py-2 text-base text-neutral-400 md:text-lg", "{spell.traits.join(\", \")}" }
                         }
                     }
                 },
