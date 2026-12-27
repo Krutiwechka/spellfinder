@@ -10,6 +10,7 @@ pub struct SpellFilter {
     pub actions: Vec<ActionKind>,
     pub level: Vec<u8>,
     pub range: Vec<RangeKind>,
+    pub traits: Vec<Trait>,
 }
 
 impl SpellFilter {
@@ -22,6 +23,7 @@ impl SpellFilter {
             && self.matches_actions(spell)
             && self.matches_level(spell)
             && self.matches_range(spell)
+            && self.matches_traits(spell)
     }
 
     fn matches_traditions(&self, spell: &SpellSummary) -> bool {
@@ -58,6 +60,22 @@ impl SpellFilter {
         }
         self.range.contains(&spell.range.kind)
     }
+    fn matches_traits(&self, spells: &SpellSummary) -> bool {
+        if self.traits.is_empty() {
+            return true;
+        }
+        if self
+            .traits
+            .iter()
+            .filter(|t| t.excluded)
+            .any(|t| spells.traits.contains(&t.trait_))
+        {
+            return false;
+        }
+        self.traits
+            .iter()
+            .any(|t| spells.traits.contains(&t.trait_))
+    }
     pub fn toggle_tradition(&mut self, trad: Tradition) {
         if let Some(pos) = self.traditions.iter().position(|&t| t == trad) {
             self.traditions.remove(pos);
@@ -86,6 +104,20 @@ impl SpellFilter {
             self.range.push(range);
         }
     }
+    pub fn toggle_trait(&mut self, trait_: &String) {
+        if let Some(pos) = self.traits.iter().position(|t| t.trait_ == *trait_) {
+            if self.traits.get(pos).expect("Valid position").excluded {
+                self.traits.remove(pos);
+            } else {
+                self.traits[pos].excluded = true;
+            }
+        } else {
+            self.traits.push(Trait {
+                trait_: trait_.clone(),
+                excluded: false,
+            });
+        }
+    }
     pub fn is_traditions_active(&self) -> bool {
         !self.traditions.is_empty()
     }
@@ -98,4 +130,9 @@ impl SpellFilter {
     pub fn is_range_active(&self) -> bool {
         !self.range.is_empty()
     }
+}
+#[derive(Debug, Eq, PartialEq, Clone)]
+pub struct Trait {
+    trait_: String,
+    excluded: bool,
 }
