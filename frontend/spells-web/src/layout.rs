@@ -18,7 +18,7 @@ pub fn Layout() -> Element {
     let traits = use_resource(move || {
         let api = api.clone();
         async move {
-            let items = api.list_traits().await.context("Failed to load spells")?;
+            let items = api.list_traits().await.context("Failed to load traits")?;
             dioxus::Ok(items)
         }
     });
