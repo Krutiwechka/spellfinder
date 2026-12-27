@@ -1,5 +1,5 @@
 use spells_core::{
-    models::{Action, ActionKind, Tradition},
+    models::{Action, ActionKind, RangeKind, Tradition},
     SpellFilter, SpellSummary, Spells,
 };
 fn spells() -> Vec<SpellSummary> {
@@ -62,4 +62,16 @@ fn level_test() {
     filter.toggle_level(1);
     filter.toggle_level(1);
     assert_eq!(ids(&filter.apply(&all)), ["dream-message", "fireball"])
+}
+#[test]
+fn range_test() {
+    let all = spells();
+    let mut filter = SpellFilter::default();
+    filter.toggle_range(RangeKind::Feet);
+    filter.toggle_range(RangeKind::Other);
+    filter.toggle_range(RangeKind::Other);
+    assert_eq!(
+        ids(&filter.apply(&all)),
+        ["fireball", "telekinetic-projectile"]
+    )
 }

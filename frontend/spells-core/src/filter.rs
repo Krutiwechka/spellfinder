@@ -1,5 +1,5 @@
 use crate::{
-    models::{ActionKind, Tradition},
+    models::{ActionKind, RangeKind, Tradition},
     SpellSummary,
 };
 
@@ -9,6 +9,7 @@ pub struct SpellFilter {
     pub traditions: Vec<Tradition>,
     pub actions: Vec<ActionKind>,
     pub level: Vec<u8>,
+    pub range: Vec<RangeKind>,
 }
 
 impl SpellFilter {
@@ -20,6 +21,7 @@ impl SpellFilter {
             && self.matches_traditions(spell)
             && self.matches_actions(spell)
             && self.matches_level(spell)
+            && self.matches_range(spell)
     }
 
     fn matches_traditions(&self, spell: &SpellSummary) -> bool {
@@ -50,6 +52,12 @@ impl SpellFilter {
         }
         self.level.contains(&spell.level)
     }
+    fn matches_range(&self, spell: &SpellSummary) -> bool {
+        if self.range.is_empty() {
+            return true;
+        }
+        self.range.contains(&spell.range.kind)
+    }
     pub fn toggle_tradition(&mut self, trad: Tradition) {
         if let Some(pos) = self.traditions.iter().position(|&t| t == trad) {
             self.traditions.remove(pos);
@@ -71,6 +79,13 @@ impl SpellFilter {
             self.level.push(level);
         }
     }
+    pub fn toggle_range(&mut self, range: RangeKind) {
+        if let Some(pos) = self.range.iter().position(|&r| r == range) {
+            self.range.remove(pos);
+        } else {
+            self.range.push(range);
+        }
+    }
     pub fn is_traditions_active(&self) -> bool {
         !self.traditions.is_empty()
     }
@@ -79,5 +94,8 @@ impl SpellFilter {
     }
     pub fn is_level_active(&self) -> bool {
         !self.level.is_empty()
+    }
+    pub fn is_range_active(&self) -> bool {
+        !self.range.is_empty()
     }
 }

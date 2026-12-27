@@ -66,7 +66,24 @@ pub enum RangeKind {
     Feet,
     Other,
 }
-
+impl RangeKind {
+    pub const ALL: [RangeKind; 4] = [
+        RangeKind::Self_,
+        RangeKind::Touch,
+        RangeKind::Other,
+        RangeKind::Feet,
+    ];
+}
+impl fmt::Display for RangeKind {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        match self {
+            RangeKind::Self_ => write!(f, "Self"),
+            RangeKind::Touch => write!(f, "Touch"),
+            RangeKind::Feet => write!(f, "Distant"),
+            RangeKind::Other => write!(f, "Other"),
+        }
+    }
+}
 #[derive(PartialEq, Eq, Debug, Clone, Serialize, Deserialize)]
 pub struct Range {
     pub kind: RangeKind,
