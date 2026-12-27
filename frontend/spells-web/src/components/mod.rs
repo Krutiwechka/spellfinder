@@ -1,3 +1,4 @@
+mod filter_buttons;
 mod filters;
 mod header;
 mod spell_table;

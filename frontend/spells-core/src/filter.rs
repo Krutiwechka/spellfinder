@@ -48,11 +48,11 @@ impl SpellFilter {
         }
     }
 
-    pub fn toogle_actions(&mut self, act: Action) {
-        if let Some(pos) = self.actions.iter().position(|&a| a == act.kind) {
+    pub fn toggle_actions(&mut self, act: ActionKind) {
+        if let Some(pos) = self.actions.iter().position(|&a| a == act) {
             self.actions.remove(pos);
         } else {
-            self.actions.push(act.kind);
+            self.actions.push(act);
         }
     }
     pub fn is_traditions_active(&self) -> bool {

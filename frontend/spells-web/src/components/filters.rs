@@ -1,4 +1,6 @@
+use crate::components::filter_buttons::{FilterButton, OptionButton};
 use dioxus::prelude::*;
+use spells_core::models::ActionKind;
 use spells_core::SpellFilter;
 #[derive(Clone, Copy, PartialEq)]
 enum FilterKind {
@@ -40,33 +42,34 @@ pub fn Filters() -> Element {
                     "+"
                 }
             }
+            if let Some(kind) = open() {
+                div {
+                    class: "border-2 border-white p-4",
+                    match kind {
+                        FilterKind::Actions => rsx! {ActionsPanel{}},
+                        _ => rsx! {}
+                    }
+                }
+            }
 
         }
     }
 }
 
 #[component]
-pub fn FilterButton(
-    label: String,
-    is_active: bool,
-    is_expanded: bool,
-    onclick: EventHandler<()>,
-) -> Element {
-    let look = if is_active {
-        "bg-white text-neutral-900 hover:bg-white/90"
-    } else {
-        "hover:bg-white/10"
-    };
-    let ring = if is_expanded {
-        "ring-1 ring-white ring-offset-2 outline-offset-neutral-900"
-    } else {
-        ""
-    };
+fn ActionsPanel() -> Element {
+    let mut filter = use_context::<Signal<SpellFilter>>();
     rsx! {
-        button {
-            class: "min-w-28 cursor-pointer whitespace-nowrap border-2 border-white px-4 py-1 text-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white {look} {ring}",
-            onclick: move |_| onclick.call(()),
-            "{label}"
+        div {
+            role: "group",
+            class: "flex flex-wrap gap-2",
+            for kind in ActionKind::ALL {
+                OptionButton {
+                    label: kind.to_string(),
+                    is_selected: filter.read().actions.contains(&kind),
+                    onclick: move |_| filter.write().toggle_actions(kind),
+                }
+            }
         }
     }
 }
