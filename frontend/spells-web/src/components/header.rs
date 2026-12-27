@@ -54,7 +54,7 @@ fn TradButton(trad: Tradition, filter: Signal<SpellFilter>) -> Element {
 
 #[component]
 fn AllButton(filter: Signal<SpellFilter>) -> Element {
-    let color = if filter.read().traditions.is_empty() {
+    let color = if !filter.read().is_traditions_active() {
         "bg-white text-neutral-900 hover:bg-neutral-200 focus-visible:outline-neutral-900"
     } else {
         "hover:bg-white/10 focus-visible:outline-white"
