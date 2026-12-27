@@ -14,11 +14,11 @@ pub fn Header() -> Element {
                 div {
                     class: "mx-auto flex w-fit max-w-full gap-1 overflow-x-auto lg:mx-0 lg:w-auto lg:flex-1",
                     role: "group", "aria-label": "Tradition",
-                    AllButton {filter: filter  }
-                    TradButton {trad: Tradition::Arcane, filter: filter  }
-                    TradButton {trad: Tradition::Divine, filter: filter  }
-                    TradButton {trad: Tradition::Occult, filter: filter  }
-                    TradButton {trad: Tradition::Primal, filter: filter  }
+                    AllButton { }
+                    TradButton {trad: Tradition::Arcane }
+                    TradButton {trad: Tradition::Divine }
+                    TradButton {trad: Tradition::Occult }
+                    TradButton {trad: Tradition::Primal }
                 }
                 input {
                     class: "min-w-0  lg:w-[40vw] lg:max-w-3xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white placeholder:text-neutral-500 lg:max-w-3xl text-center px-3 py-1.5 bg-neutral-100 text-neutral-900",
@@ -37,7 +37,8 @@ pub fn Header() -> Element {
 }
 
 #[component]
-fn TradButton(trad: Tradition, filter: Signal<SpellFilter>) -> Element {
+fn TradButton(trad: Tradition) -> Element {
+    let mut filter = use_context::<Signal<SpellFilter>>();
     let color = if filter.read().traditions.contains(&trad) {
         "bg-white text-neutral-900 hover:bg-neutral-200 focus-visible:outline-neutral-900"
     } else {
@@ -53,7 +54,8 @@ fn TradButton(trad: Tradition, filter: Signal<SpellFilter>) -> Element {
 }
 
 #[component]
-fn AllButton(filter: Signal<SpellFilter>) -> Element {
+fn AllButton() -> Element {
+    let mut filter = use_context::<Signal<SpellFilter>>();
     let color = if !filter.read().is_traditions_active() {
         "bg-white text-neutral-900 hover:bg-neutral-200 focus-visible:outline-neutral-900"
     } else {
