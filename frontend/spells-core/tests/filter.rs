@@ -53,3 +53,13 @@ fn actions_test() {
         ["fireball", "telekinetic-projectile"]
     )
 }
+
+#[test]
+fn level_test() {
+    let all = spells();
+    let mut filter = SpellFilter::default();
+    filter.toggle_level(3);
+    filter.toggle_level(1);
+    filter.toggle_level(1);
+    assert_eq!(ids(&filter.apply(&all)), ["dream-message", "fireball"])
+}
