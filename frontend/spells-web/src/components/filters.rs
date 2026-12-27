@@ -35,7 +35,7 @@ pub fn Filters() -> Element {
                 class: "flex flex-wrap items-center gap-x-3 gap-y-2",
                 FilterButton {label: "Level", is_active: filter.read().is_level_active(), is_expanded: open() == Some(FilterKind::Level), onclick: move |_| toggle_panel(FilterKind::Level)}
                 FilterButton {label: "Actions", is_active: filter.read().is_actions_active(), is_expanded: open() == Some(FilterKind::Actions), onclick: move |_| toggle_panel(FilterKind::Actions)}
-                //FilterButton {label: "Range"}
+                FilterButton {label: "Range", is_active: filter.read().is_range_active(), is_expanded: open() == Some(FilterKind::Range), onclick: move |_| toggle_panel(FilterKind::Range)}
                 //FilterButton {label: "Trait"}
                 button {
                     class: "inline-flex size-10 cursor-pointer items-center justify-center border-2 border-white text-2xl leading-none hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
@@ -48,6 +48,7 @@ pub fn Filters() -> Element {
                     match kind {
                         FilterKind::Actions => rsx! {ActionsPanel{}},
                         FilterKind::Level => rsx! {LevelPanel{}},
+                        FilterKind::Range => rsx! {RangePanel{}},
                         _ => rsx! {}
                     }
                 }
