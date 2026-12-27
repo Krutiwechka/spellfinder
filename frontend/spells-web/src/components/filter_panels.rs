@@ -31,7 +31,7 @@ pub fn LevelPanel() -> Element {
         div {
             role: "group",
             class: "flex flex-wrap gap-2",
-            for level in 0..=9 {
+            for level in 0..=10 {
                 OptionButton {
                     label: level,
                     is_selected: filter.read().level.contains(&level),
