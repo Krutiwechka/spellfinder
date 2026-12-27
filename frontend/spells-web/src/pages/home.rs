@@ -1,5 +1,4 @@
 use crate::components::{Filters, SpellTable};
-use crate::routes::Route;
 use dioxus::prelude::*;
 #[component]
 pub fn Home() -> Element {
@@ -9,7 +8,6 @@ pub fn Home() -> Element {
             h1 {class: "sr-only", "Home page"}
             Filters{ }
             SpellTable {  }
-        //Link{ to: Route::SpellPage { id: "fireball".to_string()}, "Fireball" }
         }
     }
 }
