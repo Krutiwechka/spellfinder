@@ -13,9 +13,18 @@ pub fn Layout() -> Element {
             dioxus::Ok(items)
         }
     });
+
+    let api = use_context::<ApiClient>();
+    let traits = use_resource(move || {
+        let api = api.clone();
+        async move {
+            let items = api.list_traits().await.context("Failed to load spells")?;
+            dioxus::Ok(items)
+        }
+    });
     use_context_provider(|| spells);
     use_context_provider(|| Signal::new(SpellFilter::default()));
-
+    use_context_provider(|| traits);
     rsx! {
         div{
             class: "flex flex-col min-h-dvh",

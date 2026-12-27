@@ -4,7 +4,6 @@ use spells_core::{SpellFilter, SpellSummary};
 
 #[component]
 pub fn SpellTable() -> Element {
-    let spells = use_context::<Resource<Result<Vec<SpellSummary>, CapturedError>>>();
     rsx! {
         table { class: "w-full table-fixed",
             caption { class: "sr-only", "Spell list" }
@@ -17,14 +16,15 @@ pub fn SpellTable() -> Element {
                     th { scope: "col", class: "px-2 py-2 text-left text-lg font-normal md:text-2xl", "Traits" }
                 }
             }
-            Body { spells }
+            Body {}
 
         }
     }
 }
 
 #[component]
-fn Body(spells: Resource<Result<Vec<SpellSummary>, CapturedError>>) -> Element {
+fn Body() -> Element {
+    let spells = use_context::<Resource<Result<Vec<SpellSummary>, CapturedError>>>();
     let filter = use_context::<Signal<SpellFilter>>();
     rsx! {
         tbody {
