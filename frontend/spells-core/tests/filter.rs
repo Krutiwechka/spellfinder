@@ -75,3 +75,19 @@ fn range_test() {
         ["fireball", "telekinetic-projectile"]
     )
 }
+
+#[test]
+fn traits_test() {
+    let all = spells();
+    let mut filter = SpellFilter::default();
+    filter.toggle_trait(&"manipulate".to_string());
+    filter.toggle_trait(&"fire".to_string());
+    filter.toggle_trait(&"fire".to_string());
+    filter.toggle_trait(&"focus".to_string());
+    filter.toggle_trait(&"focus".to_string());
+    filter.toggle_trait(&"focus".to_string());
+    assert_eq!(
+        ids(&filter.apply(&all)),
+        ["dream-message", "heal", "telekinetic-projectile"]
+    )
+}
