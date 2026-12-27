@@ -40,7 +40,6 @@ impl SpellFilter {
         }
         self.actions.contains(&spell.actions.kind)
     }
-
     pub fn toggle_tradition(&mut self, trad: Tradition) {
         if let Some(pos) = self.traditions.iter().position(|&t| t == trad) {
             self.traditions.remove(pos);
@@ -55,5 +54,11 @@ impl SpellFilter {
         } else {
             self.actions.push(act.kind);
         }
+    }
+    pub fn is_traditions_active(&self) -> bool {
+        !self.traditions.is_empty()
+    }
+    pub fn is_actions_active(&self) -> bool {
+        !self.actions.is_empty()
     }
 }
