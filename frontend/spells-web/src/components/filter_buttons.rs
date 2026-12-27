@@ -50,7 +50,9 @@ pub fn OptionExlButton(
 ) -> Element {
     let look = match state {
         Some(OptionState::Included) => "bg-white text-neutral-900 hover:bg-white/90",
-        Some(OptionState::Excluded) => "bg-red text-neutral-900 hover:bg-red/90",
+        Some(OptionState::Excluded) => {
+            "bg-white text-neutral-900 hover:bg-white/90 line-through decoration-3"
+        }
         None => "hover:bg-white/10",
     };
     rsx! {
