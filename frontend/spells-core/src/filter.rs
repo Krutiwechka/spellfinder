@@ -78,7 +78,8 @@ impl SpellFilter {
         } else {
             self.traits
                 .iter()
-                .any(|t| spells.traits.contains(&t.trait_))
+                .filter(|t| t.state == OptionState::Included)
+                .all(|t| spells.traits.contains(&t.trait_))
         }
     }
     pub fn toggle_tradition(&mut self, trad: Tradition) {
